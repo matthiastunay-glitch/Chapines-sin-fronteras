@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapines Sin Fronteras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BANNER SUPERIOR CON BOTÓN DESPLEGABLE -->
+    <nav>
+        <div class="nav-left">
+            <button id="btn-hamburguesa" class="btn-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="logo-nav">
+                <img src="logo.png" alt="Chapines Sin Fronteras Logo" class="logo-nav-img">
+                <span>Chapines Sin Fronteras</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MENÚ BARRA LATERAL DESPLEGABLE -->
+    <aside id="sidebar" class="sidebar-glass">
+        <div class="sidebar-header">
+            <h3>Menú</h3>
+            <button class="btn-cerrar" onclick="toggleSidebar()">✕</button>
+        </div>
+        <div class="sidebar-links">
+            <button onclick="navegarA('inicio')">🏠 Inicio</button>
+            <button onclick="navegarA('necesidades')">❤️ Necesidades</button>
+            <button onclick="navegarA('historias')">📖 Historias</button>
+            <button onclick="navegarA('como-funciona')">ℹ️ Cómo Funciona</button>
+            <button onclick="navegarA('sobre-nosotros')">👥 Sobre Nosotros</button>
+            <button onclick="navegarA('contacto')">✉️ Contacto</button>
+        </div>
+    </aside>
+
+    <div id="overlay" class="overlay-glass" onclick="toggleSidebar()"></div>
+
+    <!-- 1. SECCIÓN INICIO -->
+    <section id="inicio" class="seccion activa">
+        <div class="hero">
+            <img src="logo.png" alt="Chapines Sin Fronteras Logo" class="logo-principal">
+            <h1>Chapines Sin Fronteras</h1>
+            <!-- Este párrafo es el que se puede editar (tamaño y color) desde el panel admin -->
+            <p id="texto-hero">Un puente solidario entre Guatemala y el mundo. Ayudamos juntos a quienes más lo necesitan.</p>
+        </div>
+
+        <div class="carrusel-container">
+            <div class="carrusel-slides">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600" alt="Ayuda 1">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=600" alt="Ayuda 2">
+                <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb0?q=80&w=600" alt="Ayuda 3">
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn-accion" onclick="navegarA('necesidades')">Ver Necesidades Activas</button>
+        </div>
+    </section>
+
+    <!-- 2. SECCIÓN NECESIDADES -->
+    <section id="necesidades" class="seccion">
+        <div class="card-banner">
+            <h2>Pequeñas acciones, grandes cambios</h2>
+            <p>Transparente · Seguro · 100% Solidario</p>
+        </div>
+
+        <!-- Las tarjetas se generan dinámicamente desde script.js -->
+        <div id="necesidades-container"></div>
+    </section>
+
+    <!-- 3. SECCIÓN HISTORIAS -->
+    <section id="historias" class="seccion">
+        <h2>Historias de Impacto</h2>
+        <p>Aquí puedes agregar los testimonios e historias de la gente que ha recibido apoyo.</p>
+    </section>
+
+    <!-- 4. SECCIÓN CÓMO FUNCIONA -->
+    <section id="como-funciona" class="seccion">
+        <h2>¿Cómo Funciona?</h2>
+        <p>Explica aquí el proceso de donación y cómo llega la ayuda directamente a los necesitados.</p>
+    </section>
+
+    <!-- 5. SECCIÓN SOBRE NOSOTROS -->
+    <section id="sobre-nosotros" class="seccion">
+        <h2>Sobre Nosotros</h2>
+        <p>Escribe aquí la misión, visión y quiénes forman parte de la organización.</p>
+    </section>
+
+    <!-- 6. SECCIÓN CONTACTO -->
+    <section id="contacto" class="seccion">
+        <h2>Contacto</h2>
+        <p>Formulario o información para que se pongan en contacto con ustedes.</p>
+    </section>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a id="btn-whatsapp" class="btn-whatsapp-flotante" href="#" target="_blank" rel="noopener" title="Escríbenos por WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="white">
+            <path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6.3 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4.3 1.1 1.1-4.2-.3-.4C5.3 18 4.6 16.6 4.6 15c0-5.7 4.7-10.4 10.4-10.4S25.4 9.3 25.4 15 20.7 25 16 25zm5.7-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/>
+        </svg>
+    </a>
+
+    <!-- BOTÓN DISCRETO PARA ABRIR EL PANEL ADMIN -->
+    <button id="btn-admin" class="btn-admin-flotante" onclick="abrirPanelAdmin()" title="Panel de administrador">⚙</button>
+
+    <!-- MODAL: LOGIN ADMIN -->
+    <div id="modal-login" class="modal-overlay">
+        <div class="modal-box modal-pequeno">
+            <button class="modal-cerrar" onclick="cerrarLoginAdmin()">✕</button>
+            <h3>Acceso de administrador</h3>
+            <input type="password" id="input-password" placeholder="Contraseña" onkeydown="if(event.key==='Enter') verificarLogin()">
+            <p id="login-error" style="color:#D9534F; display:none;">Contraseña incorrecta</p>
+            <button class="btn-accion" onclick="verificarLogin()">Entrar</button>
+        </div>
+    </div>
+
+    <!-- MODAL: PANEL ADMIN -->
+    <div id="modal-admin" class="modal-overlay">
+        <div class="modal-box modal-grande">
+            <button class="modal-cerrar" onclick="cerrarPanelAdmin()">✕</button>
+            <h3>Panel de Administrador</h3>
+
+            <h4>Texto de bienvenida (Inicio)</h4>
+            <p style="font-size:0.85rem; opacity:0.8;">"Un puente solidario entre Guatemala y el mundo..."</p>
+            <label>Tamaño de letra (px)
+                <input type="number" id="input-hero-tamano" min="10" max="60" step="1">
+            </label>
+            <label>Color de letra
+                <input type="color" id="input-hero-color">
+            </label>
+            <button class="btn-accion" onclick="guardarEstiloHero()">💾 Guardar estilo del texto</button>
+
+            <hr>
+
+            <h4>Necesidades</h4>
+            <div id="admin-lista-necesidades"></div>
+            <button class="btn-accion" onclick="agregarNecesidad()">➕ Agregar necesidad</button>
+
+            <hr>
+
+            <h4>Botón de WhatsApp</h4>
+            <label>Número (código de país + número, sin +, sin espacios)
+                <input type="text" id="input-whatsapp-numero" placeholder="50212345678">
+            </label>
+            <label>Mensaje predeterminado
+                <input type="text" id="input-whatsapp-mensaje" placeholder="Hola, quiero saber más...">
+            </label>
+            <button class="btn-accion" onclick="guardarConfigWhatsapp()">💾 Guardar WhatsApp</button>
+
+            <hr>
+
+            <h4>Seguridad</h4>
+            <label>Cambiar contraseña de administrador
+                <input type="password" id="input-nueva-password" placeholder="Nueva contraseña (min. 6 caracteres)">
+            </label>
+            <button class="btn-accion" onclick="cambiarPasswordAdmin()">🔒 Cambiar contraseña</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
