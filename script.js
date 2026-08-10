@@ -6,18 +6,18 @@
 const DEFAULT_NECESIDADES = [
     {
         id: 1,
-        titulo: "Útiles escolares para 20 niños",
-        ubicacion: "Escuintla, Guatemala",
-        descripcion: "Niños de una comunidad necesitan útiles escolares para poder estudiar dignamente.",
-        imagen: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?q=80&w=600",
+        titulo: "Apoyo a las comunidades afectadas del país de Venezuela",
+        ubicacion: " 📍 Venezuela, Venezuela",
+        descripcion: "Apoyar a las comunidades afectadas por el terremoto en Venezuela.",
+        imagen: "https://s.yimg.com/ny/api/res/1.2/bbCHjIY7bTkQ5QF4C1F.7w--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTYzNg--/https://media.zenfs.com/en/the_weather_network_616/d439e2e0c159abdd012c1fff32bc0fb9",
         meta: 2000,
-        porcentaje: 25
+        porcentaje: 50
     }
 ];
 
 const DEFAULT_CONFIG = {
     // Pon aquí tu número real: código de país + número, SIN + y SIN espacios
-    whatsappNumero: "50200000000",
+    whatsappNumero: "+50249288268",
     whatsappMensaje: "Hola, quiero saber más sobre Chapines Sin Fronteras",
     // Estilo del párrafo de bienvenida en la sección Inicio
     heroFontSize: 18,       // en px
